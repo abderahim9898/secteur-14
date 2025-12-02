@@ -2694,21 +2694,31 @@ export default function Workers() {
           );
 
           if (currentPeriodIndex !== -1) {
-            updatedHistory[currentPeriodIndex] = {
+            const historyUpdate: any = {
               ...updatedHistory[currentPeriodIndex],
-              dateSortie: departureDateInfo.date,
-              motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason
+              dateSortie: departureDateInfo.date
             };
+
+            if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+              historyUpdate.motif = departureDateInfo.reason;
+            }
+
+            updatedHistory[currentPeriodIndex] = historyUpdate;
           } else {
-            updatedHistory.push({
+            const newPeriod: any = {
               id: `exit_${Date.now()}_${worker.id}`,
               dateEntree: worker.dateEntree,
               dateSortie: departureDateInfo.date,
-              motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason,
               chambre: worker.chambre,
               secteur: worker.secteur,
               fermeId: worker.fermeId
-            });
+            };
+
+            if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+              newPeriod.motif = departureDateInfo.reason;
+            }
+
+            updatedHistory.push(newPeriod);
           }
 
           // Update with work history
