@@ -5746,13 +5746,32 @@ export default function Workers() {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="none">Aucun motif</SelectItem>
-                            <SelectItem value="démission">Démission</SelectItem>
-                            <SelectItem value="licenciement">Licenciement</SelectItem>
-                            <SelectItem value="fin contrat">Fin contrat</SelectItem>
-                            <SelectItem value="transfert">Transfert</SelectItem>
-                            <SelectItem value="retraite">Retraite</SelectItem>
-                            <SelectItem value="maladie">Maladie</SelectItem>
-                            <SelectItem value="autre">Autre</SelectItem>
+                      <SelectItem value="A quitté pour une opportunité salariale plus attractive">A quitté pour une opportunité salariale plus attractive</SelectItem>
+                      <SelectItem value="Absences fréquentes et entrée tardive">Absences fréquentes et entrée tardive</SelectItem>
+                      <SelectItem value="Comportement Absences">Comportement Absences</SelectItem>
+                      <SelectItem value="Départ pour raisons salariales">Départ pour raisons salariales</SelectItem>
+                      <SelectItem value="Départ volontaire sans raison spécifique fournie<">Départ volontaire sans raison spécifique fournie</SelectItem>
+                      <SelectItem value="Difficulté avec les horaires de travail nocturnes">Difficulté avec les horaires de travail nocturnes</SelectItem>
+                      <SelectItem value="Difficulté d’adaptation à la culture ou aux conditions de l’entreprise">Difficulté d’adaptation à la culture ou aux conditions de l’entreprise</SelectItem>
+                      <SelectItem value="Étudiant">Étudiant</SelectItem>
+                      <SelectItem value="Insatisfaction liée aux heures de travail jugées insuffisantes">Insatisfaction liée aux heures de travail jugées insuffisantes</SelectItem>
+                      <SelectItem value="L’éloignement du lieu de travail (distance)">L’éloignement du lieu de travail (distance)</SelectItem>
+                      <SelectItem value="Mal discipliné">Mal discipliné</SelectItem>
+                      <SelectItem value="Maladie">Maladie</SelectItem>
+                      <SelectItem value="Manque de respect pour les voisins">Manque de respect pour les voisins</SelectItem>
+                      <SelectItem value="Nature du travail ">Nature du travail </SelectItem>
+                      <SelectItem value="Problèmes de santé">Problèmes de santé</SelectItem>
+                      <SelectItem value="Problèmes de sécurité dans le secteur">Problèmes de sécurité dans le secteur</SelectItem>
+                      <SelectItem value="Problèmes liés au au rendement">Problèmes liés au au rendement</SelectItem>
+                      <SelectItem value="Problèmes personnels et de santé">Problèmes personnels et de santé</SelectItem>
+                      <SelectItem value="Raison de caporal">Raison de caporal</SelectItem>
+                      <SelectItem value="Refus du changement de poste">Refus du changement de poste</SelectItem>
+                      <SelectItem value="Rejeté ou non retenu lors de la sélection">Rejeté ou non retenu lors de la sélection</SelectItem>
+                      <SelectItem value="Repos temporaire avec intention de retour">Repos temporaire avec intention de retour</SelectItem>
+                      <SelectItem value="Insatisfaction par rapport au secteur">Insatisfaction par rapport au secteur</SelectItem>
+                      <SelectItem value="Pas de réponse">Pas de réponse</SelectItem>
+                      <SelectItem value="Désaccord avec les conditions du (loi secteur)">Désaccord avec les conditions du (loi secteur)</SelectItem>
+                      <SelectItem value="Raison personnelles">Raison personnelles</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
