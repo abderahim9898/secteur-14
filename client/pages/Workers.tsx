@@ -3,6 +3,7 @@ import React, { Fragment } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNotifications } from '@/contexts/NotificationContext';
 import { useFirestore } from '@/hooks/useFirestore';
+import { useToast } from '@/hooks/use-toast';
 import { syncRoomOccupancy } from '@/utils/roomOccupancySync';
 import { clearAllRoomOccupants, isDeleteAllWorkers } from '@/utils/clearAllRoomOccupants';
 import { Button } from '@/components/ui/button';
