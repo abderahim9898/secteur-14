@@ -2573,18 +2573,16 @@ export default function Workers() {
 
       // Show results
       if (successCount > 0) {
-        showNotification({
+        toast({
           title: `${successCount} ouvrier(s) mis à jour`,
-          description: `Articles alloués: ${itemsToAllocate.join(', ')}`,
-          variant: "success"
+          description: `Articles alloués: ${itemsToAllocate.join(', ')}`
         });
       }
 
       if (errorCount > 0) {
-        showNotification({
+        toast({
           title: `Erreur`,
-          description: `${errorCount} ouvrier(s) n'ont pas pu être mis à jour`,
-          variant: "destructive"
+          description: `${errorCount} ouvrier(s) n'ont pas pu être mis à jour`
         });
       }
 
@@ -2593,10 +2591,9 @@ export default function Workers() {
       clearSelection();
     } catch (error) {
       console.error('❌ Error during bulk allocation:', error);
-      showNotification({
+      toast({
         title: "Erreur",
-        description: "Une erreur s'est produite lors de l'allocation",
-        variant: "destructive"
+        description: "Une erreur s'est produite lors de l'allocation"
       });
     } finally {
       setLoading(false);
