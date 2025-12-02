@@ -2725,18 +2725,16 @@ export default function Workers() {
 
       // Show results
       if (successCount > 0) {
-        showNotification({
+        toast({
           title: `${successCount} ouvrier(s) marqué(s) comme sortis`,
-          description: `Les articles alloués ont été retournés automatiquement`,
-          variant: "success"
+          description: `Les articles alloués ont été retournés automatiquement`
         });
       }
 
       if (errorCount > 0) {
-        showNotification({
+        toast({
           title: `${errorCount} erreur(s)`,
-          description: errors.slice(0, 3).join('\n') + (errors.length > 3 ? `\n... et ${errors.length - 3} autres` : ''),
-          variant: "destructive"
+          description: errors.slice(0, 3).join('\n') + (errors.length > 3 ? `\n... et ${errors.length - 3} autres` : '')
         });
       }
 
