@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useFirestore } from '@/hooks/useFirestore';
 import { useSupervisors } from '@/hooks/useSupervisors';
 import { useNotifications } from '@/contexts/NotificationContext';
+import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -115,6 +116,7 @@ export default function Statistics() {
   const navigate = useNavigate();
   const { user, isSuperAdmin, isUser, hasAllFarmsAccess } = useAuth();
   const { showNotification } = useNotifications();
+  const { toast } = useToast();
 
   const { data: fermes, error: fermesError, refetch: refetchFermes } = useFirestore<Ferme>('fermes');
   const { data: allWorkers, error: workersError, refetch: refetchWorkers } = useFirestore<Worker>('workers');
@@ -3915,6 +3917,7 @@ export default function Statistics() {
                             dataKey="count"
                             fill="#EF4444"
                             radius={[8, 8, 0, 0]}
+                            label={{ position: 'top', fill: '#1f2937', fontSize: 12, fontWeight: 'bold' }}
                           >
                             {Object.entries(statistics.exitReasons)
                               .sort(([,a], [,b]) => b - a)
@@ -3932,13 +3935,16 @@ export default function Statistics() {
                                       '#8B5CF6', '#EC4899', '#06B6D4', '#84CC16', '#F59E0B'
                                     ][index % 10]}
                                     onClick={() => {
+                                      const chartData = Object.entries(statistics.exitReasons)
+                                        .sort(([,a], [,b]) => b - a)
+                                        .slice(0, 10);
                                       const motifData = chartData[index];
                                       if (motifData) {
-                                        const motifLabel = getMotifLabel(motifData[0]);
-                                        showNotification({
+                                        const [reason, count] = motifData;
+                                        const motifLabel = getMotifLabel(reason);
+                                        toast({
                                           title: 'Motif de Sortie',
-                                          description: motifLabel,
-                                          variant: 'default'
+                                          description: `${motifLabel} (${count} cas)`,
                                         });
                                       }
                                     }}

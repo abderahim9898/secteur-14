@@ -261,29 +261,36 @@ export default function Workers() {
     notificationSent: false
   });
 
-  // Motif options for searchable select
+  // Motif options for searchable select - matches bulk departure modal
   const motifOptions = [
     { value: 'all', label: 'Tous les motifs' },
     { value: 'none', label: 'Aucun motif' },
-    { value: 'retraite', label: 'Retraite' },
-    { value: 'opportunite_salariale', label: 'Opportunité salariale' },
-    { value: 'absences_frequentes', label: 'Absences fréquentes' },
-    { value: 'comportement', label: 'Comportement' },
-    { value: 'salaire', label: 'Raisons salariales' },
-    { value: 'depart_volontaire', label: 'Départ volontaire' },
-    { value: 'adaptation_difficile', label: 'Adaptation difficile' },
-    { value: 'indiscipline', label: 'Indiscipline' },
-    { value: 'balance', label: 'Difficulté avec la balance' },
-    { value: 'maladie', label: 'Maladie' },
-    { value: 'nature_travail', label: 'Nature du travail' },
-    { value: 'sante', label: 'Santé' },
-    { value: 'rendement', label: 'movise de rendement' },
-    { value: 'problemes_personnels', label: 'Problèmes personnels' },
-    { value: 'repos_temporaire', label: 'Repos temporaire' },
-    { value: 'conditions_secteur', label: 'Conditions du secteur' },
-    { value: 'conges', label: 'conges' },
-    { value: 'raisons_personnelles', label: 'Raisons personnelles' },
-    { value: 'autre', label: 'Autre' }
+    { value: 'A quitté pour une opportunité salariale plus attractive', label: 'A quitté pour une opportunité salariale plus attractive' },
+    { value: 'Absences fréquentes et entrée tardive', label: 'Absences fréquentes et entrée tardive' },
+    { value: 'Comportement Absences', label: 'Comportement Absences' },
+    { value: 'Départ pour raisons salariales', label: 'Départ pour raisons salariales' },
+    { value: 'Départ volontaire sans raison spécifique fournie', label: 'Départ volontaire sans raison spécifique fournie' },
+    { value: 'Difficulté avec les horaires de travail nocturnes', label: 'Difficulté avec les horaires de travail nocturnes' },
+    { value: 'Difficulté d\'adaptation à la culture ou aux conditions de l\'entreprise', label: 'Difficulté d\'adaptation à la culture ou aux conditions de l\'entreprise' },
+    { value: 'Étudiant', label: 'Étudiant' },
+    { value: 'Insatisfaction liée aux heures de travail jugées insuffisantes', label: 'Insatisfaction liée aux heures de travail jugées insuffisantes' },
+    { value: 'L\'éloignement du lieu de travail (distance)', label: 'L\'éloignement du lieu de travail (distance)' },
+    { value: 'Mal discipliné', label: 'Mal discipliné' },
+    { value: 'Maladie', label: 'Maladie' },
+    { value: 'Manque de respect pour les voisins', label: 'Manque de respect pour les voisins' },
+    { value: 'Nature du travail', label: 'Nature du travail' },
+    { value: 'Problèmes de santé', label: 'Problèmes de santé' },
+    { value: 'Problèmes de sécurité dans le secteur', label: 'Problèmes de sécurité dans le secteur' },
+    { value: 'Problèmes liés au au rendement', label: 'Problèmes liés au au rendement' },
+    { value: 'Problèmes personnels et de santé', label: 'Problèmes personnels et de santé' },
+    { value: 'Raison de caporal', label: 'Raison de caporal' },
+    { value: 'Refus du changement de poste', label: 'Refus du changement de poste' },
+    { value: 'Rejeté ou non retenu lors de la sélection', label: 'Rejeté ou non retenu lors de la sélection' },
+    { value: 'Repos temporaire avec intention de retour', label: 'Repos temporaire avec intention de retour' },
+    { value: 'Insatisfaction par rapport au secteur', label: 'Insatisfaction par rapport au secteur' },
+    { value: 'Pas de réponse', label: 'Pas de réponse' },
+    { value: 'Désaccord avec les conditions du (loi secteur)', label: 'Désaccord avec les conditions du (loi secteur)' },
+    { value: 'Raison personnelles', label: 'Raison personnelles' }
   ];
 
   // Advanced filters state
@@ -2514,10 +2521,9 @@ export default function Workers() {
         .map(([itemName, _]) => itemName);
 
       if (itemsToAllocate.length === 0) {
-        showNotification({
+        toast({
           title: "Aucun article sélectionné",
-          description: "Veuillez sélectionner au moins un article à allouer",
-          variant: "destructive"
+          description: "Veuillez sélectionner au moins un article à allouer"
         });
         return;
       }
@@ -2572,18 +2578,16 @@ export default function Workers() {
 
       // Show results
       if (successCount > 0) {
-        showNotification({
+        toast({
           title: `${successCount} ouvrier(s) mis à jour`,
-          description: `Articles alloués: ${itemsToAllocate.join(', ')}`,
-          variant: "success"
+          description: `Articles alloués: ${itemsToAllocate.join(', ')}`
         });
       }
 
       if (errorCount > 0) {
-        showNotification({
+        toast({
           title: `Erreur`,
-          description: `${errorCount} ouvrier(s) n'ont pas pu être mis à jour`,
-          variant: "destructive"
+          description: `${errorCount} ouvrier(s) n'ont pas pu être mis à jour`
         });
       }
 
@@ -2592,10 +2596,9 @@ export default function Workers() {
       clearSelection();
     } catch (error) {
       console.error('❌ Error during bulk allocation:', error);
-      showNotification({
+      toast({
         title: "Erreur",
-        description: "Une erreur s'est produite lors de l'allocation",
-        variant: "destructive"
+        description: "Une erreur s'est produite lors de l'allocation"
       });
     } finally {
       setLoading(false);
@@ -2677,13 +2680,19 @@ export default function Workers() {
           }
 
           // Update worker with exit date
-          await updateDocument(worker.id, {
+          const updateData: any = {
             ...worker,
             dateSortie: departureDateInfo.date,
-            motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason,
             statut: 'inactif',
             allocatedItems: returnedItems
-          });
+          };
+
+          // Only set motif if it's not 'none'
+          if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+            updateData.motif = departureDateInfo.reason;
+          }
+
+          await updateDocument(worker.id, updateData);
 
           // Update worker history
           const updatedHistory = [...(worker.workHistory || [])];
@@ -2692,21 +2701,31 @@ export default function Workers() {
           );
 
           if (currentPeriodIndex !== -1) {
-            updatedHistory[currentPeriodIndex] = {
+            const historyUpdate: any = {
               ...updatedHistory[currentPeriodIndex],
-              dateSortie: departureDateInfo.date,
-              motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason
+              dateSortie: departureDateInfo.date
             };
+
+            if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+              historyUpdate.motif = departureDateInfo.reason;
+            }
+
+            updatedHistory[currentPeriodIndex] = historyUpdate;
           } else {
-            updatedHistory.push({
+            const newPeriod: any = {
               id: `exit_${Date.now()}_${worker.id}`,
               dateEntree: worker.dateEntree,
               dateSortie: departureDateInfo.date,
-              motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason,
               chambre: worker.chambre,
               secteur: worker.secteur,
               fermeId: worker.fermeId
-            });
+            };
+
+            if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+              newPeriod.motif = departureDateInfo.reason;
+            }
+
+            updatedHistory.push(newPeriod);
           }
 
           // Update with work history
@@ -2724,18 +2743,16 @@ export default function Workers() {
 
       // Show results
       if (successCount > 0) {
-        showNotification({
+        toast({
           title: `${successCount} ouvrier(s) marqué(s) comme sortis`,
-          description: `Les articles alloués ont été retournés automatiquement`,
-          variant: "success"
+          description: `Les articles alloués ont été retournés automatiquement`
         });
       }
 
       if (errorCount > 0) {
-        showNotification({
+        toast({
           title: `${errorCount} erreur(s)`,
-          description: errors.slice(0, 3).join('\n') + (errors.length > 3 ? `\n... et ${errors.length - 3} autres` : ''),
-          variant: "destructive"
+          description: errors.slice(0, 3).join('\n') + (errors.length > 3 ? `\n... et ${errors.length - 3} autres` : '')
         });
       }
 
@@ -2746,10 +2763,9 @@ export default function Workers() {
       }
     } catch (error) {
       console.error('❌ Error during bulk departure date update:', error);
-      showNotification({
+      toast({
         title: "Erreur",
-        description: "Une erreur s'est produite lors de la mise à jour des dates de sortie",
-        variant: "destructive"
+        description: "Une erreur s'est produite lors de la mise à jour des dates de sortie"
       });
     } finally {
       setLoading(false);
@@ -4891,7 +4907,7 @@ export default function Workers() {
                       {paginatedWorkers.map((worker) => (
                         <TableRow
                           key={worker.id}
-                          className={selectedWorkers.has(worker.id) ? 'bg-blue-50 hover:bg-blue-100' : ''}
+                          className={selectedWorkers.has(worker.id) ? 'bg-blue-200 hover:bg-blue-300' : ''}
                         >
                           <TableCell>
                             <div className="flex items-center space-x-2">
@@ -5746,13 +5762,32 @@ export default function Workers() {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="none">Aucun motif</SelectItem>
-                            <SelectItem value="démission">Démission</SelectItem>
-                            <SelectItem value="licenciement">Licenciement</SelectItem>
-                            <SelectItem value="fin contrat">Fin contrat</SelectItem>
-                            <SelectItem value="transfert">Transfert</SelectItem>
-                            <SelectItem value="retraite">Retraite</SelectItem>
-                            <SelectItem value="maladie">Maladie</SelectItem>
-                            <SelectItem value="autre">Autre</SelectItem>
+                      <SelectItem value="A quitté pour une opportunité salariale plus attractive">A quitté pour une opportunité salariale plus attractive</SelectItem>
+                      <SelectItem value="Absences fréquentes et entrée tardive">Absences fréquentes et entrée tardive</SelectItem>
+                      <SelectItem value="Comportement Absences">Comportement Absences</SelectItem>
+                      <SelectItem value="Départ pour raisons salariales">Départ pour raisons salariales</SelectItem>
+                      <SelectItem value="Départ volontaire sans raison spécifique fournie<">Départ volontaire sans raison spécifique fournie</SelectItem>
+                      <SelectItem value="Difficulté avec les horaires de travail nocturnes">Difficulté avec les horaires de travail nocturnes</SelectItem>
+                      <SelectItem value="Difficulté d’adaptation à la culture ou aux conditions de l’entreprise">Difficulté d’adaptation à la culture ou aux conditions de l’entreprise</SelectItem>
+                      <SelectItem value="Étudiant">Étudiant</SelectItem>
+                      <SelectItem value="Insatisfaction liée aux heures de travail jugées insuffisantes">Insatisfaction liée aux heures de travail jugées insuffisantes</SelectItem>
+                      <SelectItem value="L’éloignement du lieu de travail (distance)">L’éloignement du lieu de travail (distance)</SelectItem>
+                      <SelectItem value="Mal discipliné">Mal discipliné</SelectItem>
+                      <SelectItem value="Maladie">Maladie</SelectItem>
+                      <SelectItem value="Manque de respect pour les voisins">Manque de respect pour les voisins</SelectItem>
+                      <SelectItem value="Nature du travail ">Nature du travail </SelectItem>
+                      <SelectItem value="Problèmes de santé">Problèmes de santé</SelectItem>
+                      <SelectItem value="Problèmes de sécurité dans le secteur">Problèmes de sécurité dans le secteur</SelectItem>
+                      <SelectItem value="Problèmes liés au au rendement">Problèmes liés au au rendement</SelectItem>
+                      <SelectItem value="Problèmes personnels et de santé">Problèmes personnels et de santé</SelectItem>
+                      <SelectItem value="Raison de caporal">Raison de caporal</SelectItem>
+                      <SelectItem value="Refus du changement de poste">Refus du changement de poste</SelectItem>
+                      <SelectItem value="Rejeté ou non retenu lors de la sélection">Rejeté ou non retenu lors de la sélection</SelectItem>
+                      <SelectItem value="Repos temporaire avec intention de retour">Repos temporaire avec intention de retour</SelectItem>
+                      <SelectItem value="Insatisfaction par rapport au secteur">Insatisfaction par rapport au secteur</SelectItem>
+                      <SelectItem value="Pas de réponse">Pas de réponse</SelectItem>
+                      <SelectItem value="Désaccord avec les conditions du (loi secteur)">Désaccord avec les conditions du (loi secteur)</SelectItem>
+                      <SelectItem value="Raison personnelles">Raison personnelles</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
