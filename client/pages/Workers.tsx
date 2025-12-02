@@ -2515,10 +2515,9 @@ export default function Workers() {
         .map(([itemName, _]) => itemName);
 
       if (itemsToAllocate.length === 0) {
-        showNotification({
+        toast({
           title: "Aucun article sélectionné",
-          description: "Veuillez sélectionner au moins un article à allouer",
-          variant: "destructive"
+          description: "Veuillez sélectionner au moins un article à allouer"
         });
         return;
       }
