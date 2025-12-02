@@ -3917,6 +3917,7 @@ export default function Statistics() {
                             dataKey="count"
                             fill="#EF4444"
                             radius={[8, 8, 0, 0]}
+                            label={{ position: 'top', fill: '#1f2937', fontSize: 12, fontWeight: 'bold' }}
                           >
                             {Object.entries(statistics.exitReasons)
                               .sort(([,a], [,b]) => b - a)
