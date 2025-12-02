@@ -2673,13 +2673,19 @@ export default function Workers() {
           }
 
           // Update worker with exit date
-          await updateDocument(worker.id, {
+          const updateData: any = {
             ...worker,
             dateSortie: departureDateInfo.date,
-            motif: departureDateInfo.reason === 'none' ? undefined : departureDateInfo.reason,
             statut: 'inactif',
             allocatedItems: returnedItems
-          });
+          };
+
+          // Only set motif if it's not 'none'
+          if (departureDateInfo.reason && departureDateInfo.reason !== 'none') {
+            updateData.motif = departureDateInfo.reason;
+          }
+
+          await updateDocument(worker.id, updateData);
 
           // Update worker history
           const updatedHistory = [...(worker.workHistory || [])];
