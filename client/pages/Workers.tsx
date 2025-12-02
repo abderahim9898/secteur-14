@@ -4900,7 +4900,7 @@ export default function Workers() {
                       {paginatedWorkers.map((worker) => (
                         <TableRow
                           key={worker.id}
-                          className={selectedWorkers.has(worker.id) ? 'bg-blue-50 hover:bg-blue-100' : ''}
+                          className={selectedWorkers.has(worker.id) ? 'bg-blue-200 hover:bg-blue-300' : ''}
                         >
                           <TableCell>
                             <div className="flex items-center space-x-2">
