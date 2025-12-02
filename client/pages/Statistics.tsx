@@ -3934,13 +3934,16 @@ export default function Statistics() {
                                       '#8B5CF6', '#EC4899', '#06B6D4', '#84CC16', '#F59E0B'
                                     ][index % 10]}
                                     onClick={() => {
+                                      const chartData = Object.entries(statistics.exitReasons)
+                                        .sort(([,a], [,b]) => b - a)
+                                        .slice(0, 10);
                                       const motifData = chartData[index];
                                       if (motifData) {
-                                        const motifLabel = getMotifLabel(motifData[0]);
-                                        showNotification({
+                                        const [reason, count] = motifData;
+                                        const motifLabel = getMotifLabel(reason);
+                                        toast({
                                           title: 'Motif de Sortie',
-                                          description: motifLabel,
-                                          variant: 'default'
+                                          description: `${motifLabel} (${count} cas)`,
                                         });
                                       }
                                     }}
