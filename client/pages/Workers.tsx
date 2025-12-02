@@ -2747,10 +2747,9 @@ export default function Workers() {
       }
     } catch (error) {
       console.error('❌ Error during bulk departure date update:', error);
-      showNotification({
+      toast({
         title: "Erreur",
-        description: "Une erreur s'est produite lors de la mise à jour des dates de sortie",
-        variant: "destructive"
+        description: "Une erreur s'est produite lors de la mise à jour des dates de sortie"
       });
     } finally {
       setLoading(false);
