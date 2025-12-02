@@ -261,29 +261,36 @@ export default function Workers() {
     notificationSent: false
   });
 
-  // Motif options for searchable select
+  // Motif options for searchable select - matches bulk departure modal
   const motifOptions = [
     { value: 'all', label: 'Tous les motifs' },
     { value: 'none', label: 'Aucun motif' },
-    { value: 'retraite', label: 'Retraite' },
-    { value: 'opportunite_salariale', label: 'Opportunité salariale' },
-    { value: 'absences_frequentes', label: 'Absences fréquentes' },
-    { value: 'comportement', label: 'Comportement' },
-    { value: 'salaire', label: 'Raisons salariales' },
-    { value: 'depart_volontaire', label: 'Départ volontaire' },
-    { value: 'adaptation_difficile', label: 'Adaptation difficile' },
-    { value: 'indiscipline', label: 'Indiscipline' },
-    { value: 'balance', label: 'Difficulté avec la balance' },
-    { value: 'maladie', label: 'Maladie' },
-    { value: 'nature_travail', label: 'Nature du travail' },
-    { value: 'sante', label: 'Santé' },
-    { value: 'rendement', label: 'movise de rendement' },
-    { value: 'problemes_personnels', label: 'Problèmes personnels' },
-    { value: 'repos_temporaire', label: 'Repos temporaire' },
-    { value: 'conditions_secteur', label: 'Conditions du secteur' },
-    { value: 'conges', label: 'conges' },
-    { value: 'raisons_personnelles', label: 'Raisons personnelles' },
-    { value: 'autre', label: 'Autre' }
+    { value: 'A quitté pour une opportunité salariale plus attractive', label: 'A quitté pour une opportunité salariale plus attractive' },
+    { value: 'Absences fréquentes et entrée tardive', label: 'Absences fréquentes et entrée tardive' },
+    { value: 'Comportement Absences', label: 'Comportement Absences' },
+    { value: 'Départ pour raisons salariales', label: 'Départ pour raisons salariales' },
+    { value: 'Départ volontaire sans raison spécifique fournie', label: 'Départ volontaire sans raison spécifique fournie' },
+    { value: 'Difficulté avec les horaires de travail nocturnes', label: 'Difficulté avec les horaires de travail nocturnes' },
+    { value: 'Difficulté d\'adaptation à la culture ou aux conditions de l\'entreprise', label: 'Difficulté d\'adaptation à la culture ou aux conditions de l\'entreprise' },
+    { value: 'Étudiant', label: 'Étudiant' },
+    { value: 'Insatisfaction liée aux heures de travail jugées insuffisantes', label: 'Insatisfaction liée aux heures de travail jugées insuffisantes' },
+    { value: 'L\'éloignement du lieu de travail (distance)', label: 'L\'éloignement du lieu de travail (distance)' },
+    { value: 'Mal discipliné', label: 'Mal discipliné' },
+    { value: 'Maladie', label: 'Maladie' },
+    { value: 'Manque de respect pour les voisins', label: 'Manque de respect pour les voisins' },
+    { value: 'Nature du travail', label: 'Nature du travail' },
+    { value: 'Problèmes de santé', label: 'Problèmes de santé' },
+    { value: 'Problèmes de sécurité dans le secteur', label: 'Problèmes de sécurité dans le secteur' },
+    { value: 'Problèmes liés au au rendement', label: 'Problèmes liés au au rendement' },
+    { value: 'Problèmes personnels et de santé', label: 'Problèmes personnels et de santé' },
+    { value: 'Raison de caporal', label: 'Raison de caporal' },
+    { value: 'Refus du changement de poste', label: 'Refus du changement de poste' },
+    { value: 'Rejeté ou non retenu lors de la sélection', label: 'Rejeté ou non retenu lors de la sélection' },
+    { value: 'Repos temporaire avec intention de retour', label: 'Repos temporaire avec intention de retour' },
+    { value: 'Insatisfaction par rapport au secteur', label: 'Insatisfaction par rapport au secteur' },
+    { value: 'Pas de réponse', label: 'Pas de réponse' },
+    { value: 'Désaccord avec les conditions du (loi secteur)', label: 'Désaccord avec les conditions du (loi secteur)' },
+    { value: 'Raison personnelles', label: 'Raison personnelles' }
   ];
 
   // Advanced filters state
